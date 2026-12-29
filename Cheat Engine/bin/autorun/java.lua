@@ -1555,7 +1555,7 @@ function java_invokeMethodEx(object, methodid, returntypestring, parameters)
   ms.writeQword(methodid)
 
   ms.writeByte(returntype)
-  ms.writeByte(argumentcount)
+  ms.writeByte(#parameters)
  
   for i=1,#parameters do
     local t=Java_TypeSigToIDConversion[parameters[i].type]
@@ -2049,7 +2049,7 @@ function java_search_start(value, boolean)
     if seperator==nil then
       accuracy=0
     else
-      accuracy=#s-seperator
+      accuracy=#vs-seperator
     end
     
     if accuracy==0 then
@@ -2156,7 +2156,7 @@ function java_search_refine(scantype, scanvalue)
     if seperator==nil then
       accuracy=0
     else
-      accuracy=#s-seperator
+      accuracy=#vs-seperator
     end
     
     if accuracy==0 then
@@ -2667,7 +2667,7 @@ function varscan_showResults(count)
   
 
   local i
-  for i=1,count do
+  for i=1,newcount do
     local object=java.varscan.currentresults[i].object
     local fieldid=java.varscan.currentresults[i].fieldid
 
